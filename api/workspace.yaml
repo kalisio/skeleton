@@ -1,0 +1,5 @@
+catalog:
+  c8: 7.11.3
+  chai: 4.3.6
+  chai-lint: 0.1.1
+  mocha: 10.0.0

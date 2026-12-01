@@ -54,15 +54,11 @@
     "winston": "catalog:"
   },
   "devDependencies": {
-    "c8": "^7.11.0",
-    "chai": "^4.3.4",
-    "chai-lint": "^0.1.1",
+    "c8": "catalog:",
+    "chai": "catalog:",
+    "chai-lint": "catalog:",
     "cross-env": "catalog:",
-    "mocha": "^9.1.1",
+    "mocha": "catalog:",
     "standard": "catalog:"
-  },
-  "metaWorkspace": {
-    "version": "0.11.0",
-    "syncedAt": "2026-10-30T14:38:46.989Z"
   }
 }
