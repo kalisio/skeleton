@@ -229,8 +229,8 @@ catalogs:
       specifier: 4.8.0
       version: 4.8.0
     workbox-webpack-plugin:
-      specifier: 6.0.0
-      version: 6.0.0
+      specifier: 6.6.1
+      version: 6.6.1
 
 overrides:
   '@xmldom/xmldom@<0.8.4': '>=0.8.15 <0.9'
@@ -415,7 +415,7 @@ importers:
         version: 7.13.14(@babel/core@7.22.20)(eslint@8.10.0)
       '@quasar/app-webpack':
         specifier: 'catalog:'
-        version: 3.9.2(eslint@8.10.0)(vue-router@4.0.0(vue@3.4.14(typescript@4.9.4)))(vue@3.4.14(typescript@4.9.4))(workbox-webpack-plugin@6.0.0(webpack@5.97.1))
+        version: 3.9.2(eslint@8.10.0)(vue-router@4.0.0(vue@3.4.14(typescript@4.9.4)))(vue@3.4.14(typescript@4.9.4))(workbox-webpack-plugin@6.6.1(webpack@5.97.1))
       babel-loader:
         specifier: 'catalog:'
         version: 8.4.1(@babel/core@7.22.20)(webpack@5.97.1)
@@ -478,7 +478,7 @@ importers:
         version: 4.8.0
       workbox-webpack-plugin:
         specifier: 'catalog:'
-        version: 6.0.0(webpack@5.97.1)
+        version: 6.6.1(webpack@5.97.1)
 
 packages:
 
@@ -7695,10 +7695,6 @@ packages:
   source-map-support@0.5.21:
     resolution: {integrity: sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==}
 
-  source-map-url@0.4.1:
-    resolution: {integrity: sha512-cPiFOTLUKvJFIg4SKVScy4ilPPW6rFgMgfuZJPNoDuMs3nC1HbMUycBoJw77xFIp6z1UJQJOfx6C9GMH80DiTw==}
-    deprecated: See https://github.com/lydell/source-map-url#deprecated
-
   source-map@0.6.1:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
@@ -8531,9 +8527,10 @@ packages:
     resolution: {integrity: sha512-R7whwjvU2abHH/lR6kQTTXLHDFU2izht9kJOvBRYK65FbwutT4VvnUAJIgHvfWZ/fokrOPhfoWYoPCMpSgUKHQ==}
     deprecated: this package has been deprecated
 
-  workbox-webpack-plugin@6.0.0:
-    resolution: {integrity: sha512-VSiRZhqgXejbIz/dP/bPFsS45QfnZzI0wftFSJrpb6sdMsqlvBTOZpJyUQdhJtt2UbNkoJchFkn2pGNI4KR9CQ==}
-    engines: {node: '>=10.0.0'}
+  workbox-webpack-plugin@6.6.1:
+    resolution: {integrity: sha512-zpZ+ExFj9NmiI66cFEApyjk7hGsfJ1YMOaLXGXBoZf0v7Iu6hL0ZBe+83mnDq3YYWAfA3fnyFejritjOHkFcrA==}
+    engines: {node: '>=16.0.0'}
+    deprecated: this package has been deprecated
     peerDependencies:
       webpack: ^4.4.0 || ^5.9.0
 
@@ -11274,7 +11271,7 @@ snapshots:
       - bare-buffer
       - supports-color
 
-  '@quasar/app-webpack@3.9.2(eslint@8.10.0)(vue-router@4.0.0(vue@3.4.14(typescript@4.9.4)))(vue@3.4.14(typescript@4.9.4))(workbox-webpack-plugin@6.0.0(webpack@5.97.1))':
+  '@quasar/app-webpack@3.9.2(eslint@8.10.0)(vue-router@4.0.0(vue@3.4.14(typescript@4.9.4)))(vue@3.4.14(typescript@4.9.4))(workbox-webpack-plugin@6.6.1(webpack@5.97.1))':
     dependencies:
       '@quasar/babel-preset-app': 2.0.2(webpack@5.97.1)
       '@quasar/render-ssr-error': 1.0.3
@@ -11340,7 +11337,7 @@ snapshots:
       webpack-merge: 5.8.0
       webpack-node-externals: 3.0.0
     optionalDependencies:
-      workbox-webpack-plugin: 6.0.0(webpack@5.97.1)
+      workbox-webpack-plugin: 6.6.1(webpack@5.97.1)
     transitivePeerDependencies:
       - '@parcel/css'
       - '@swc/core'
@@ -11758,7 +11755,7 @@ snapshots:
       ejs: 3.1.9
       json5: 2.2.3
       magic-string: 0.25.9
-      string.prototype.matchall: 4.0.10
+      string.prototype.matchall: 4.1.0
 
   '@thumbmarkjs/thumbmarkjs@0.16.1': {}
 
@@ -14093,7 +14090,7 @@ snapshots:
       eslint: 8.49.0
       eslint-plugin-react: 7.37.5(eslint@8.49.0)
 
-  eslint-config-standard@17.1.0(eslint-plugin-import@2.28.1(eslint@8.49.0))(eslint-plugin-n@15.7.0(eslint@8.49.0))(eslint-plugin-promise@6.1.1(eslint@8.49.0))(eslint@8.49.0):
+  eslint-config-standard@17.1.0(eslint-plugin-import@2.28.1(eslint@8.10.0))(eslint-plugin-n@15.7.0(eslint@8.10.0))(eslint-plugin-promise@6.1.1(eslint@8.10.0))(eslint@8.49.0):
     dependencies:
       eslint: 8.49.0
       eslint-plugin-import: 2.28.1(eslint@8.49.0)
@@ -18121,8 +18118,6 @@ snapshots:
       buffer-from: 1.1.2
       source-map: 0.6.1
 
-  source-map-url@0.4.1: {}
-
   source-map@0.6.1: {}
 
   source-map@0.8.0-beta.0:
@@ -18189,7 +18184,7 @@ snapshots:
   standard@17.1.2:
     dependencies:
       eslint: 8.49.0
-      eslint-config-standard: 17.1.0(eslint-plugin-import@2.28.1(eslint@8.49.0))(eslint-plugin-n@15.7.0(eslint@8.49.0))(eslint-plugin-promise@6.1.1(eslint@8.49.0))(eslint@8.49.0)
+      eslint-config-standard: 17.1.0(eslint-plugin-import@2.28.1(eslint@8.10.0))(eslint-plugin-n@15.7.0(eslint@8.10.0))(eslint-plugin-promise@6.1.1(eslint@8.10.0))(eslint@8.49.0)
       eslint-config-standard-jsx: 11.0.0(eslint-plugin-react@7.37.5(eslint@8.49.0))(eslint@8.49.0)
       eslint-plugin-import: 2.28.1(eslint@8.49.0)
       eslint-plugin-n: 15.7.0(eslint@8.49.0)
@@ -19105,7 +19100,7 @@ snapshots:
       '@apideck/better-ajv-errors': 0.3.6(ajv@8.20.0)
       '@babel/core': 7.22.20
       '@babel/preset-env': 7.22.20(@babel/core@7.22.20)
-      '@babel/runtime': 7.24.8
+      '@babel/runtime': 7.29.16
       '@rollup/plugin-babel': 5.3.1(@babel/core@7.22.20)(rollup@2.79.1)
       '@rollup/plugin-node-resolve': 11.2.1(rollup@2.79.1)
       '@rollup/plugin-replace': 2.4.2(rollup@2.79.1)
@@ -19199,11 +19194,10 @@ snapshots:
 
   workbox-sw@6.6.1: {}
 
-  workbox-webpack-plugin@6.0.0(webpack@5.97.1):
+  workbox-webpack-plugin@6.6.1(webpack@5.97.1):
     dependencies:
       fast-json-stable-stringify: 2.1.0
       pretty-bytes: 5.6.0
-      source-map-url: 0.4.1
       upath: 1.2.0
       webpack: 5.97.1
       webpack-sources: 1.4.3

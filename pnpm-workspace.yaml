@@ -1,5 +1,5 @@
 # meta-workspace version: 0.11.0
-# meta-workspace synced at: 2026-12-01T16:07:11.474Z
+# meta-workspace synced at: 2026-12-01T17:44:50.532Z
 
 packages:
   - .
@@ -291,7 +291,7 @@ catalog:
   workbox-precaching: 7.0.0
   workbox-routing: 7.0.0
   workbox-strategies: 7.0.0
-  workbox-webpack-plugin: 6.0.0
+  workbox-webpack-plugin: 6.6.1
   ws: 8.21.1
   xml2js: 0.6.2
   zlib: 1.0.5
