@@ -42,12 +42,6 @@ catalogs:
     http-proxy-middleware:
       specifier: 4.2.1
       version: 4.2.1
-    is-docker:
-      specifier: 2.2.1
-      version: 2.2.1
-    lodash:
-      specifier: 4.18.1
-      version: 4.18.1
     mocha:
       specifier: 10.0.0
       version: 10.0.0
@@ -66,9 +60,11 @@ overrides:
   fast-xml-parser@5.2.5: '>=5.3.5'
   form-data@4.0.5: 4.0.6
   js-yaml@4.1.1: 4.3.2
+  leaflet: 1.6.0
   postcss@8.5.10: 8.5.18
   socket.io-parser@4.2.6: 4.2.7
   undici@6.25.0: 6.27.0
+  vue: 3.4.38
   ws@8.18.3: 8.21.3
 
 importers:
@@ -99,12 +95,6 @@ importers:
       http-proxy-middleware:
         specifier: 'catalog:'
         version: 4.2.1
-      is-docker:
-        specifier: 'catalog:'
-        version: 2.2.1
-      lodash:
-        specifier: 'catalog:'
-        version: 4.18.1
       winston:
         specifier: 'catalog:'
         version: 3.19.0
@@ -2822,11 +2812,6 @@ packages:
   is-date-object@1.1.0:
     resolution: {integrity: sha512-PwwhEakHVKTdRNVOw+/Gyh0+MzlCl4R6qKvkhuvLtPMggI1WAHt9sOwZxQLSGpUaDnrdyDsomoRgNnCfKNSXXg==}
     engines: {node: '>= 0.4'}
-
-  is-docker@2.2.1:
-    resolution: {integrity: sha512-F+i2BKsFrH66iaUFc0woD8sLy8getkwTwtOBjvs56Cx4CgJDeKQeqfz8wAYiSb8JOprWhHH5p77PbmYCvvUuXQ==}
-    engines: {node: '>=8'}
-    hasBin: true
 
   is-document.all@1.0.0:
     resolution: {integrity: sha512-+XSoyS05OdBbhFuELhgTCpFNHkpBOJqtsZfUFFpe5QTw+9Sjbh8zitxhQkYAo6wV7e1Vb8cAPvpCk9jGam/82g==}
@@ -8250,8 +8235,6 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       has-tostringtag: 1.0.2
-
-  is-docker@2.2.1: {}
 
   is-document.all@1.0.0:
     dependencies:

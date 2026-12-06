@@ -49,8 +49,6 @@
     "feathers-mongodb-fuzzy-search": "catalog:",
     "fs-extra": "catalog:",
     "http-proxy-middleware": "catalog:",
-    "is-docker": "catalog:",
-    "lodash": "catalog:",
     "winston": "catalog:"
   },
   "devDependencies": {

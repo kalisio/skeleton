@@ -13,9 +13,9 @@ const fs = require('fs')
 const webpack = require('webpack')
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const { configure } = require('quasar/wrappers')
+const { resolvePorts } = require('@kalisio/kdk-core-common/configuration')
 
-const serverPort = process.env.PORT || process.env.HTTPS_PORT || 8081
-const clientPort = process.env.CLIENT_PORT || process.env.HTTPS_CLIENT_PORT || 8080
+const { serverPort, clientPort } = resolvePorts()
 
 // Load config based on current NODE_ENV, etc.
 const clientConfig = require('config')

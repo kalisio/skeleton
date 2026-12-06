@@ -1,32 +1,17 @@
-var path = require('path')
-var fs = require('fs')
+var path = require('node:path')
+var fs = require('node:fs')
 var winston = require('winston')
-var isDocker = require('is-docker')
+const {
+  resolveEnvironment,
+  resolvePorts,
+  resolveDomain,
+  resolveApi
+} = require('@kalisio/kdk-core-common/configuration')
 
-const serverPort = process.env.PORT || 8081
-// Required to know webpack port so that in dev we can build correct URLs
-const clientPort = process.env.CLIENT_PORT || 8080
-const API_PREFIX = '/api'
-let domain
-// If we build a specific staging instance
-if (process.env.NODE_APP_INSTANCE === 'dev') {
-  domain = 'https://skeleton.dev.kalisio.xyz'
-} else if (process.env.NODE_APP_INSTANCE === 'test') {
-  domain = 'https://skeleton.test.kalisio.xyz'
-} else if (process.env.NODE_APP_INSTANCE === 'prod') {
-  domain = 'https://skeleton.kalisio.xyz'
-} else {
-  // Otherwise we are on a developer machine
-  if (process.env.NODE_ENV === 'development') {
-    domain = 'http://localhost:' + clientPort
-  } else {
-    domain = 'http://localhost:' + serverPort
-  }
-}
-// Override defaults if env provided
-if (process.env.SUBDOMAIN) {
-  domain = 'https://skeleton.' + process.env.SUBDOMAIN
-}
+const { isDocker, isDevelopment } = resolveEnvironment()
+const { domain, host } = resolveDomain({ name: 'skeleton' })
+const { serverPort } = resolvePorts()
+const { apiPrefix } = resolveApi()
 
 module.exports = {
   // Proxy your API if using any.
@@ -34,16 +19,9 @@ module.exports = {
   // https://github.com/chimurai/http-proxy-middleware
   proxyTable: {},
   domain,
-  host: process.env.HOSTNAME || 'localhost',
+  host,
   port: serverPort,
   distPath: fs.existsSync(path.join(__dirname, '../../dist/pwa')) ? path.join(__dirname, '../../dist/pwa') : path.join(__dirname, '../../dist/spa'),
-  /* To enable HTTPS
-  https: {
-    key: path.join(__dirname, 'server.key'),
-    cert: path.join(__dirname, 'server.crt'),
-    port: process.env.HTTPS_PORT || 8084
-  },
-  */
   helmet: {
     contentSecurityPolicy: {
       directives: {
@@ -51,15 +29,15 @@ module.exports = {
       }
     }
   },
-  apiPath: API_PREFIX,
+  apiPath: apiPrefix,
   paginate: {
     default: 10,
     max: 50
   },
   authentication: {
     secret: process.env.APP_SECRET || 'my secret',
-    path: API_PREFIX + '/authentication',
-    service: API_PREFIX + '/users',
+    path: apiPrefix + '/authentication',
+    service: apiPrefix + '/users',
     entity: 'user',
     authStrategies: [
       'jwt',
@@ -111,7 +89,7 @@ module.exports = {
   logs: {
     Console: {
       format: winston.format.combine(winston.format.colorize(), winston.format.simple()),
-      level: (process.env.NODE_ENV === 'development' ? 'verbose' : 'info')
+      level: (isDevelopment ? 'verbose' : 'info')
     },
     DailyRotateFile: {
       format: winston.format.json(),
@@ -123,6 +101,6 @@ module.exports = {
   },
   db: {
     adapter: 'mongodb',
-    url: process.env.DB_URL || (isDocker() ? 'mongodb://mongodb:27017/skeleton' : 'mongodb://127.0.0.1:27017/skeleton')
+    url: process.env.DB_URL || (isDocker ? 'mongodb://mongodb:27017/skeleton' : 'mongodb://127.0.0.1:27017/skeleton')
   }
 }
