@@ -36,6 +36,9 @@ RUN yarn install
 # Setup app & cleanup workspace
 WORKDIR /opt/kalisio/
 RUN \
+  if [ "$NODE_APP_INSTANCE" != "prod" ]; then \
+    export NODE_OPTIONS=--conditions=development; \
+  fi && \
   KLI_FILE=/opt/kalisio/kli.js KALISIO_DEVELOPMENT_DIR=/opt/kalisio \
     node /opt/kalisio/kli/index.js /opt/kalisio/kli.js --install --fail-on-error --production && \
   cd /opt/kalisio/$APP && pnpm pwa:build && \
@@ -63,4 +66,9 @@ USER node
 # Run the app
 EXPOSE 8081
 WORKDIR /opt/kalisio/$APP
-CMD [ "pnpm", "prod" ]
+CMD ["sh", "-c", "\
+  if [ \"$NODE_APP_INSTANCE\" != prod ]; then \
+    export NODE_OPTIONS=--conditions=development; \
+  fi; \
+  exec pnpm prod \
+"]
