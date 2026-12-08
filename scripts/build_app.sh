@@ -72,12 +72,23 @@ load_env_files "$WORKSPACE_DIR/development/common/kalisio_dockerhub.enc.env"
 
 # kli file is used in container to install, link
 KLI_FILE=$(get_app_kli_file)
+
+echo "KLI_FILE=$KLI_FILE"
+echo "Resolved KLI_FILE=$(realpath "$KLI_FILE")"
+echo "KLI source:"
+cat "$KLI_FILE"
+echo "Imported file:"
+ls -l "$(realpath "$(dirname "$KLI_FILE")/../../../libs/kdk/dev/kdk.js")"
+
 #cp "$KLI_FILE" "$WORKSPACE_DIR/kli.js"
 pnpm dlx esbuild "$KLI_FILE" \
   --bundle \
   --platform=node \
   --format=cjs \
   --outfile="$WORKSPACE_DIR/kli.js"
+
+echo "Generated bundle:"
+cat "$WORKSPACE_DIR/kli.js"
 
 echo "Will use kli file $KLI_FILE to install and link modules ..."
 
